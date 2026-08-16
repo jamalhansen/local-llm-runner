@@ -1,0 +1,26 @@
+[project]
+name = "local-llm"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Jamal Hansen", email = "jamal.hansen@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=1.27.0",
+    "mlx-lm>=0.31.3",
+]
+
+[project.scripts]
+local-llm = "local_llm:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.16.3",
+]
