@@ -1,7 +1,7 @@
 [project]
 name = "local-llm"
 version = "0.1.0"
-description = "Add your description here"
+description = "Convert, quantize and run Hugging Face-format models on Apple Silicon with MLX, without Ollama or Hub access."
 readme = "README.md"
 authors = [
     { name = "Jamal Hansen", email = "jamal.hansen@gmail.com" }
@@ -25,3 +25,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.16.3",
 ]
+
+[tool.fleet.exempt]
+tracking = "standalone by design: meant to run where only model weights are available (e.g. an internal mirror), so no local-first-common git dependency"
+entry-points = "argparse CLI kept dependency-free alongside mlx-lm for the same reason"
